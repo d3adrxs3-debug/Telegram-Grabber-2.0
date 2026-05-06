@@ -30,6 +30,16 @@ bot.on('channel_post', async (ctx) => {
     const chatId = channelPost.chat.id.toString();
     const channelUsername = channelPost.chat.username;
 
+    // --- ФИЛЬТР ПОСТОВ ---
+    // Получаем текст сообщения или подпись к медиа
+    const text = channelPost.text || channelPost.caption || '';
+    
+    // Если пост содержит определенное слово или упоминание - пропускаем его
+    if (text.includes('@manager_mosflats')) {
+        console.log(`[${new Date().toISOString()}] Пост пропущен (содержит @manager_mosflats)`);
+        return; // прерываем выполнение
+    }
+
     // Сравниваем ID канала (или @юзернейм, если это публичный канал) с источником
     if (chatId === SOURCE_CHANNEL_ID || `@${channelUsername}` === SOURCE_CHANNEL_ID) {
         try {
